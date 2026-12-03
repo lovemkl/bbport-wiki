@@ -31,6 +31,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const image = `${siteUrl}/images/hero.webp`;
   return {
     metadataBase: new URL(siteUrl),
+    icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+    manifest: "/site.webmanifest",
     title: { default: "Bloodborne PC Wiki", template: "%s" },
     description: "Fan wiki for the bbport — the unofficial Bloodborne PC port with native Windows options, 100FPS performance, online play, mouse controls and the shadPS4 alternative.",
     openGraph: { type: "website", locale, url: siteUrl, siteName: "Bloodborne PC Wiki", images: [{ url: image }] },

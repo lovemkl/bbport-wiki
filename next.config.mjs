@@ -14,6 +14,12 @@ const withMDX = createMDX({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  async redirects() {
+    return [
+      { source: "/faq", destination: "/faq/faq", permanent: true },
+      { source: "/:locale(es|pt|de)/faq", destination: "/:locale/faq/faq", permanent: true },
+    ];
+  },
   outputFileTracingIncludes: {
     "/**": ["./content/**/*"],
   },

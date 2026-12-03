@@ -41,14 +41,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
     const ctMessages = (messages as unknown as Record<string, Record<string, string>>)[ct];
     const title = ctMessages?.overviewTitle || `${ctTitle} — Bloodborne PC`;
     const description = ctMessages?.overviewDescription || `Browse all ${ctTitle.toLowerCase()} for playing Skate 3 in your browser.`;
-    return { title, description, alternates: { canonical: `/${ct}`, languages: languageAlternates(`/${ct}`) }, openGraph: { title, description, url: `${siteUrl}/${ct}`, images: [`${siteUrl}/images/hero.webp`] } };
+    return { title, description, ...(locale !== "en" ? { robots: { index: false, follow: true } } : {}), alternates: { canonical: `/${ct}`, languages: { en: `/${ct}`, "x-default": `/${ct}` } }, openGraph: { title, description, url: `${siteUrl}/${ct}`, images: [`${siteUrl}/images/hero.webp`] } };
   }
   const [contentType, ...articleSlug] = slug;
   const item = await getContent(contentType, articleSlug, locale);
   if (!item) return { title: "Not Found" };
   const pathname = `/${contentType}/${articleSlug.join("/")}`;
   const image = item.metadata.image?.startsWith("http") ? item.metadata.image : `${siteUrl}${item.metadata.image ?? "/images/hero.webp"}`;
-  return { title: `${item.metadata.title} — Bloodborne PC`, description: item.metadata.description, alternates: { canonical: pathname, languages: languageAlternates(pathname) }, openGraph: { type: "article", title: item.metadata.title, description: item.metadata.description, url: `${siteUrl}${pathname}`, images: [image] }, twitter: { card: "summary_large_image", images: [image] } };
+  const fullTitle = item.metadata.title.length >= 45 ? item.metadata.title : `${item.metadata.title} — bbport Wiki`;
+  return { title: fullTitle, ...(locale !== "en" ? { robots: { index: false, follow: true } } : {}), description: item.metadata.description, alternates: { canonical: pathname, languages: { en: pathname, "x-default": pathname } }, openGraph: { type: "article", title: item.metadata.title, description: item.metadata.description, url: `${siteUrl}${pathname}`, images: [image] }, twitter: { card: "summary_large_image", images: [image] } };
 }
 
 export default async function SlugPage({ params }: { params: Promise<{ locale: Locale; slug: string[] }> }) {
