@@ -21,7 +21,7 @@ export function DismissibleStickyBanner({ adKey }: { adKey?: string }) {
         <AdBanner type="320x50" adKey={adKey} />
         <button
           type="button"
-          aria-label="关闭广告"
+          aria-label="Close ad"
           onClick={() => setDismissed(true)}
           className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border bg-background/95 p-1 text-muted-foreground hover:text-foreground"
         >
