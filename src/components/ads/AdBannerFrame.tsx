@@ -1,4 +1,9 @@
 "use client";
+import { useSyncExternalStore } from "react";
+function subscribeViewport(listener: () => void): () => void { window.addEventListener("resize", listener); return () => window.removeEventListener("resize", listener); }
+const viewportWidth = (): number => window.innerWidth;
+const serverWidth = (): number => 0;
+
 
 /**
  * Adsterra Banner iframe（lesson_07 4.2 隔离方案的组件化实现）。
@@ -13,7 +18,8 @@ type Props = {
 };
 
 export function AdBannerFrame({ envKey, w, h, className = "" }: Props) {
-  if (!envKey || envKey === "0") return null;
+  const viewport = useSyncExternalStore(subscribeViewport, viewportWidth, serverWidth);
+  if (!envKey || envKey === "0" || viewport < (w === 160 ? 1280 : w)) return null;
   const srcDoc = `<!DOCTYPE html><html><body style="margin:0"><script type="text/javascript">atOptions = {'key':'${envKey}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script type="text/javascript" src="//bauval.org/22/${envKey}"></script></body></html>`;
   return (
     <div className={`flex justify-center ${className}`} aria-label="Advertisement">

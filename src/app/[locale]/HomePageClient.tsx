@@ -35,7 +35,7 @@ export default function HomePageClient({ home, locale, articles, recentArticles 
   const YOUTUBE_VIDEO_ID = "ysnZsScZbQQ";
 
   return (
-    <div className="space-y-16">
+    <div className="min-w-0 space-y-16">
       {/* Sticky 320×50 收入主力（课程 4.3/4.7），key 空不渲染 */}
       <DismissibleStickyBanner adKey={AD_STICKY} />
       {/* Hero Section — full-bleed Yharnam blood moon backdrop */}

@@ -1,3 +1,5 @@
+import { legalMetadata } from "@/lib/legal-metadata";
+const pageMetadata = {"title": "Terms of Service", "description": "Read the terms for using this independent fan wiki and its information."};
 import { LegalPage } from "@/components/legal-page";
 
 export default function TermsOfServicePage() {
@@ -8,4 +10,9 @@ export default function TermsOfServicePage() {
       <p>By using this site, you agree not to misuse it, attempt unauthorized access, or present this fan wiki as an official property. Players are responsible for complying with the terms of the software and services they use.</p>
     </LegalPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return { ...pageMetadata, ...legalMetadata("/terms-of-service", locale) };
 }

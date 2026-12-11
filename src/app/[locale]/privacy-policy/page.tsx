@@ -1,3 +1,5 @@
+import { legalMetadata } from "@/lib/legal-metadata";
+const pageMetadata = {"title": "Privacy Policy", "description": "Read how this fan wiki handles visitor information and external services."};
 import { LegalPage } from "@/components/legal-page";
 
 export default function PrivacyPolicyPage() {
@@ -8,4 +10,9 @@ export default function PrivacyPolicyPage() {
       <p>External links may lead to YouTube, Reddit, or community tools. Those services are governed by their own privacy policies.</p>
     </LegalPage>
   );
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return { ...pageMetadata, ...legalMetadata("/privacy-policy", locale) };
 }

@@ -1,4 +1,9 @@
 "use client";
+import { useSyncExternalStore } from "react";
+function subscribeViewport(listener: () => void): () => void { window.addEventListener("resize", listener); return () => window.removeEventListener("resize", listener); }
+const viewportWidth = (): number => window.innerWidth;
+const serverWidth = (): number => 0;
+
 
 import { useMemo } from "react";
 
@@ -22,6 +27,7 @@ export type BannerType = keyof typeof SIZES;
  */
 export function AdBanner({ type, adKey, className }: { type: BannerType; adKey?: string; className?: string }) {
   const size = SIZES[type];
+  const viewport = useSyncExternalStore(subscribeViewport, viewportWidth, serverWidth);
   const srcDoc = useMemo(() => {
     if (!adKey || adKey === "0" || !size) return "";
     return `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;display:flex;justify-content:center;align-items:center;overflow:hidden;">
@@ -32,7 +38,7 @@ export function AdBanner({ type, adKey, className }: { type: BannerType; adKey?:
 </body></html>`;
   }, [adKey, size]);
 
-  if (!adKey || adKey === "0" || !size) return null;
+  if (!adKey || adKey === "0" || !size || viewport < (size.w === 160 ? 1280 : size.w)) return null;
 
   return (
     <div className={`flex justify-center ${className ?? ""}`} aria-label="advertisement">
