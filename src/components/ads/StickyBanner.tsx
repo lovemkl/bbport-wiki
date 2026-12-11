@@ -14,7 +14,7 @@ export function StickyBanner() {
   if (!KEY || KEY === "0" || dismissed) return null;
 
   return (
-    <div className="sticky top-20 z-20 py-2">
+    <div className="relative py-2 md:sticky md:top-20 md:z-20">
       <div className="relative mx-auto max-w-4xl pr-10">
         <AdBannerFrame envKey={KEY} w={320} h={50} />
         <button
