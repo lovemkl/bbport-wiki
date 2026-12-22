@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-03T14:53:23.148Z",
+ "generatedAt": "2026-12-22T15:35:50.964Z",
  "items": [
   {
    "contentType": "comparisons",
@@ -76,6 +76,11 @@
      "id": "where-do-i-start",
      "text": "Where Do I Start?",
      "level": 2
+    },
+    {
+     "id": "essential-bbport-guides",
+     "text": "Essential bbport Guides",
+     "level": 2
     }
    ]
   },
@@ -138,6 +143,94 @@
     {
      "id": "the-fixes-and-the-fixes-to-come",
      "text": "The Fixes and the Fixes to Come",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "contentType": "guide",
+   "slug": "bbport-github",
+   "title": "bbport GitHub: the Bloodborne PC Port",
+   "date": "2026-11-19",
+   "category": "guide",
+   "headings": [
+    {
+     "id": "what-the-repository-is",
+     "text": "What the Repository Is",
+     "level": 2
+    },
+    {
+     "id": "releases-whats-shipped-and-when",
+     "text": "Releases: What's Shipped and When",
+     "level": 2
+    },
+    {
+     "id": "the-download-files-decoded",
+     "text": "The Download Files, Decoded",
+     "level": 2
+    },
+    {
+     "id": "license-legality-and-the-bring-your-own-dump-rule",
+     "text": "License, Legality, and the Bring-Your-Own-Dump Rule",
+     "level": 2
+    },
+    {
+     "id": "why-the-repository-matters-to-the-community",
+     "text": "Why the Repository Matters to the Community",
+     "level": 2
+    },
+    {
+     "id": "frequently-asked-questions",
+     "text": "Frequently Asked Questions",
+     "level": 2
+    },
+    {
+     "id": "the-bottom-line",
+     "text": "The Bottom Line",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "contentType": "guide",
+   "slug": "bbport-linux",
+   "title": "bbport on Linux: the Native Bloodborne Port for Linux, Explained",
+   "date": "2026-11-19",
+   "category": "guide",
+   "headings": [
+    {
+     "id": "what-native-means-on-linux",
+     "text": "What \"Native\" Means on Linux",
+     "level": 2
+    },
+    {
+     "id": "what-you-need-before-installing",
+     "text": "What You Need Before Installing",
+     "level": 2
+    },
+    {
+     "id": "the-linux-release-files-explained",
+     "text": "The Linux Release Files, Explained",
+     "level": 2
+    },
+    {
+     "id": "getting-from-files-to-first-boot",
+     "text": "Getting From Files to First Boot",
+     "level": 2
+    },
+    {
+     "id": "linux-vs-windows-vs-shadps4-where-bbport-fits",
+     "text": "Linux vs Windows vs shadPS4: Where bbport Fits",
+     "level": 2
+    },
+    {
+     "id": "frequently-asked-questions",
+     "text": "Frequently Asked Questions",
+     "level": 2
+    },
+    {
+     "id": "the-bottom-line",
+     "text": "The Bottom Line",
      "level": 2
     }
    ]
@@ -261,6 +354,11 @@
     {
      "id": "the-first-evening-planned",
      "text": "The First Evening, Planned",
+     "level": 2
+    },
+    {
+     "id": "next-steps-after-installation",
+     "text": "Next Steps After Installation",
      "level": 2
     }
    ]

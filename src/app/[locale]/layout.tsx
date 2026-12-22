@@ -7,9 +7,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "next-themes";
 import { JsonLd, SiteFooter, SiteHeader } from "@/components/site";
+import { getDynamicNavigation } from "@/lib/content";
 import { SidebarAds } from "@/components/ads/SidebarAds";
 import { DismissibleStickyBanner } from "@/components/ads/DismissibleStickyBanner";
-import { routing } from "@/i18n/routing";
+import { routing, type Locale } from "@/i18n/routing";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const display = Cinzel({ weight: "400", subsets: ["latin"], variable: "--font-display" });
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     metadataBase: new URL(siteUrl),
     icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
-    manifest: "/site.webmanifest",
+    manifest: "/manifest.json",
     title: { default: "Bloodborne PC Wiki", template: "%s" },
     description: "Fan wiki for the bbport — the unofficial Bloodborne PC port with native Windows options, 100FPS performance, online play, mouse controls and the shadPS4 alternative.",
     openGraph: { type: "website", locale, url: siteUrl, siteName: "Bloodborne PC Wiki", images: [{ url: image }] },
@@ -68,7 +69,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <DismissibleStickyBanner adKey={process.env.NEXT_PUBLIC_AD_MOBILE_320X50} />
             <SiteHeader locale={locale} />
             {children}
-            <SiteFooter locale={locale} />
+            <SiteFooter locale={locale} navGroups={getDynamicNavigation(locale as Locale)} />
           </NextIntlClientProvider>
         </ThemeProvider>
 
